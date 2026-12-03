@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Studio | Fresh Chess</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="fresh-home" data-page="trainer">
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>Fresh Chess</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#curriculum">All Lessons</a>
+        <a href="#trainer"><span class="nav-dot" aria-hidden="true"></span>Lesson Studio</a>
+      </nav>
+      <div class="gisp-pill tabular" title="Earn 25 pts for each mastered line">
+        <span class="gisp-star" aria-hidden="true">★</span>
+        <span id="gisp-count">0 pts</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="trainer-page">
+    <section id="trainer" class="beyond container" aria-label="Interactive Chess Trainer">
+      <div class="trainer-subbar">
+        <a href="index.html#curriculum" class="back-hub-link">
+          <span aria-hidden="true">←</span>
+          <span>All 16 Lessons</span>
+        </a>
+        <div class="lesson-switcher">
+          <label for="lesson-select" style="font-size:0.84rem; color:var(--on-dark-2); font-weight:650;">Jump to lesson:</label>
+          <select id="lesson-select" class="lesson-select" aria-label="Select chess lesson"></select>
+        </div>
+      </div>
+
+      <div class="beyond-card">
+        <div class="beyond-grid">
+          <!-- Left Column: Coach & Controls -->
+          <div>
+            <div class="studio-kicker">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="studio-kicker-text">Live Trainer &middot; Openings</span>
+            </div>
+
+            <h2 id="studio-title">Italian Game</h2>
+            <p id="studio-desc" class="studio-desc">
+              Develop rapidly toward the center, aim your bishop at f7, and prepare a powerful d4 central break.
+            </p>
+
+            <div class="studio-progress" aria-label="Lesson progress">
+              <div id="studio-progress-bar" class="studio-progress-bar"></div>
+            </div>
+
+            <div id="coach-box" class="coach-box">
+              <div class="coach-head">
+                <span id="coach-badge" class="coach-badge">Your Move</span>
+                <span id="coach-step" class="coach-step tabular">Step 1 / 9</span>
+              </div>
+              <p id="coach-text" class="coach-text">Drag the piece along the guided arrow to its destination square.</p>
+              <p id="coach-sub" class="coach-sub"></p>
+            </div>
+
+            <div class="moves-panel">
+              <div class="moves-label">Played Moves</div>
+              <div id="moves-list" class="moves-list"></div>
+            </div>
+
+            <div class="studio-controls">
+              <button type="button" id="btn-arrows" class="ctrl-btn is-active">↗ Arrows: ON</button>
+              <button type="button" id="btn-step" class="ctrl-btn">▶ Animate Next</button>
+              <button type="button" id="btn-reset" class="ctrl-btn">↺ Reset</button>
+              <button type="button" id="btn-flip" class="ctrl-btn">⇅ Flip Board</button>
+              <button type="button" id="btn-sound" class="ctrl-btn is-active">🔊 Sound: On</button>
+              <button type="button" id="btn-next-lesson" class="ctrl-btn is-primary">Next Lesson →</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Chessboard + Stockfish Eval Bar -->
+          <div class="beyond-board">
+            <div class="board-topbar">
+              <div class="board-turn">
+                <span id="turn-swatch" class="turn-swatch w" aria-hidden="true"></span>
+                <span id="turn-text">White to move</span>
+              </div>
+              <span id="eval-pill" class="eval-pill tabular" title="Live Stockfish evaluation">SF 0.0</span>
+              <span id="board-lesson-code" class="tabular">Playing as White</span>
+            </div>
+
+            <div class="eval-board-row">
+              <div class="eval-bar-wrap" aria-label="Stockfish evaluation bar">
+                <div id="eval-bar" class="eval-bar" role="meter" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0">
+                  <div id="eval-fill" class="eval-fill"></div>
+                  <div class="eval-midline"></div>
+                  <span id="eval-label-top" class="eval-label-top tabular"></span>
+                  <span id="eval-label-bottom" class="eval-label-bottom tabular">0.0</span>
+                </div>
+              </div>
+              <div id="board-shell" class="board-shell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/chess-engine.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/stockfish-eval.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
